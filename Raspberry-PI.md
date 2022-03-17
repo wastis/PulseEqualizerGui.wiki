@@ -14,9 +14,12 @@ _Debian version: 11 (bullseye)_
 
 ## Performance
 
- Pulseaudio with equalizer enabled consumes about 30% of one core out of four on Raspberry 2b and 20% of one core on Raspberry 3b.
+Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms each, no overclocking
+
+* Raspberry PI 2B: ~30% on one core, 7%-8% overall
+* Raspberry PI 3B: ~20% on one core, 5%-6% overall
  
- ## Install / Configure System and Packages
+## Install / Configure System and Packages
  
 	# Download "Raspberry Pi OS Lite" and write it to sd-card.
 	
