@@ -11,7 +11,7 @@ This includes:
 - Switch between equalizer profiles
 - Manage equalizer profiles (add, remove and change)
 
-- [Digital Room Correction](#digital-room-correction) for each channel
+- Digital Room Correction for each channel
 - Import, remove and select digital room correction profile
 
 - Configure latency-offset (for video/audio sync)
@@ -23,9 +23,6 @@ This includes:
 
 2022 wastis
 
-![Pulse Equalizer](/resources/images/Equalizer.png)
+![Kodi PulseEqualizerGui](https://github.com/wastis/PulseEqualizerGui/blob/main/resources/images/Equalizer.png)
 
-# Content
-
-[Raspberry PI 2b & 3](https://github.com/wastis/PulseEqualizerGui/wiki/Raspberry-PI)
 
