@@ -1,10 +1,6 @@
 # Kodi PulseEqualizer GUI Addon
 
-Version 2.1.1
-
-**Before upgrade, please backup your setting directory in (~/.kodi/addon/script.pulseequalizer.gui/settings)**
-
-PulseEqualizer GUI is an addon that provides a pulsaudio configuration frontend for Kodi. 
+PulseEqualizer GUI is an addon that provides a pulseaudio configuration front end for Linux based Kodi. 
 
 This includes:
 - Configuration of the pulseaudio equalizer with sliders
@@ -17,11 +13,19 @@ This includes:
 - Configure latency-offset (for video/audio sync)
 
 - Control system volume (needed if a compressor is used in the filter chain)
-- Hotkey support for each
+- Hotkey support
 
-- tested on i386 Linux Mint / Debian 10/11 server / Raspberry PI 2b and 3b, OS v. Jan 22 / Ubuntu 18 server  
+### Tested on
 
-2022 wastis
+> Linux Mint 20.1   
+
+> Debian 10/11 server  
+
+> [Raspberry PI 2b and 3b](https://github.com/wastis/PulseEqualizerGui/wiki/Raspberry-PI) 
+
+> Ubuntu 18 server  
+
+_2022 wastis_
 
 ![Kodi PulseEqualizerGui](https://github.com/wastis/PulseEqualizerGui/blob/main/resources/images/Equalizer.png)
 
