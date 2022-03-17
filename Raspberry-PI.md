@@ -72,7 +72,7 @@ Download latest release zip-file from [here](https://github.com/wastis/PulseEqua
 
 In Kodi select -> Addons / Addon-Browser(the little box) / Install from zip file ->and select the downloaded file. 
 
-## Performance Optimization
+## Input Performance Optimization
 
 Due to some configuration in current _Raspberry Pi OS Lite_ / Kodi, Python3-caching is not working properly with Kodi. This causes PulseAudioGui to react very slow on key presses. 
 
