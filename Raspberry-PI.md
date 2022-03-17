@@ -1,0 +1,95 @@
+## Kodi PulseEqualizerGui on Raspberry Pi
+
+Pulseaudio Equalizer works well with Raspberry Pi 2b / 3b. Tested in combination with h264 hw-video-decoding. 
+
+## Test System
+
+**Kodi 19.3**
+
+**Raspberry Pi OS Lite**, 
+_Release date: January 28th 2022_
+_System: 32-bit_
+_Kernel version: 5.10_
+_Debian version: 11 (bullseye)_
+
+## Performance
+
+ Pulseaudio with equalizer enabled consumes about 30% of one core out of four on Raspberry 2b and 20% of one core on Raspberry 3b.
+ 
+ ## Install / Configure System and Packages
+ 
+	# Download "Raspberry Pi OS Lite" and write it to sd-card.
+	
+	# ensure latest software
+	sudo apt update
+	sudo apt upgrade -y
+	
+	#install required packages
+	sudo apt install -y kodi pulseaudio pulseaudio-equalizer swh-plugins python3-pil
+	
+	# add user pi to the required groups 
+	sudo usermod -a -G input,pulse pi
+	
+	#prepare kodi startup in user session
+	mkdir -p ~/.config/systemd/user/
+	
+	#create Kodi startup script
+	echo -e '[Unit]\n Description=kodi startup service\n After = pulseaudio.service\n\n[Service]\n Environment = KODI_AE_SINK=PULSE\n ExecStart=/usr/lib/arm-linux-gnueabihf/kodi/kodi.bin\n TimeoutSec=0\n StandardOutput=journal\n StandardError=journal\n Restart = on-abort\n RemainAfterExit=yes\n\n[Install]\n WantedBy=default.target\n' > ~/.config/systemd/user/kodi.service
+	
+	# enable pulseaudio and kodi
+	systemctl --user daemon-reload
+	systemctl --user enable pulseaudio.service
+	systemctl --user enable pulseaudio.socket
+	
+	# start pulseaudio, ensure default configuration is created
+	systemctl --user start pulseaudio.service
+	
+	# enable kodi service
+	systemctl --user enable kodi.service
+	
+	#create pulseaudio user configuration
+	mkdir -p ~/.config/pulse
+	cp /etc/pulse/daemon.conf /etc/pulse/default.pa ~/.config/pulse/
+	
+	# increase pulseaudio buffer size (otherwise there will be interrupted audio and high cpu load)
+	echo -e 'default-fragments = 8\n' >> ~/.config/pulse/daemon.conf
+
+	# optional - create static audio filter
+	echo -e 'load-module module-equalizer-sink sink_name=eq_1 sink_properties="device.description=EQ-1"\nload-module module-ladspa-sink sink_master=eq_1 sink_name=co_1 sink_properties="device.description=CO-1" plugin=sc4_1882 label=sc4 control=1,1.5,401,-20,20,5,15' >>  ~/.config/pulse/default.pa
+	
+	# restart pulseaudio with the correct settings
+	systemctl --user restart pulseaudio.service
+	
+	#reboot
+
+
+## Install PulseEqualizerGui
+
+Download latest release zip-file from [here](https://github.com/wastis/PulseEqualizerGui/releases)
+
+In Kodi select -> Addons / Addon-Browser(the little box) / Install from zip file ->and select the downloaded file. 
+
+## Performance Optimization
+
+Due to some configuration in current _Raspberry Pi OS Lite_ / Kodi, Python3-caching is working properly with Kodi. This causes PulseAudioGui to react very slow key presses. 
+
+In the following, there are two quick solutions to that problem.
+
+### Option 1
+
+Change access rights to python cache
+
+This method is less secure, on the positive site, only required libraries get compiled when needed.
+
+	#enable write access to Python system packages cache
+	sudo find /usr/lib/python3* -name "__pycache__" -exec chmod -R 777 {} \;
+
+
+### Option 2 
+
+Pre-compile all libraries with optimization level 1
+
+This method is more secure, might need to be redone after upgrades
+
+	#precompile python3 system packages with optimization enabled
+	sudo python -m compileall -o 1 /usr/lib/python3*
