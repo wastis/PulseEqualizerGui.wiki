@@ -1,6 +1,6 @@
 # Kodi PulseEqualizer GUI Addon
 
-PulseEqualizer GUI is an addon that provides a pulseaudio configuration front end for Linux based Kodi. 
+PulseEqualizer GUI is an addon that provides a pulseaudio configuration front end for linux based Kodi systems. 
 
 This includes:
 - Configuration of the pulseaudio equalizer with sliders
