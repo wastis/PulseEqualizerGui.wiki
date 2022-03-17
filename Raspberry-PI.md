@@ -63,6 +63,10 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	# restart pulseaudio with the correct settings
 	systemctl --user restart pulseaudio.service
 	
+	#enable user linger for the user pi. This will load the user's systemd scripts at start up
+	loginctl enable-linger pi
+	
+	
 	#reboot
 
 
