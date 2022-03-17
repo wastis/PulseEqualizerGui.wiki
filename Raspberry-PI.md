@@ -71,7 +71,7 @@ In Kodi select -> Addons / Addon-Browser(the little box) / Install from zip file
 
 ## Performance Optimization
 
-Due to some configuration in current _Raspberry Pi OS Lite_ / Kodi, Python3-caching is working properly with Kodi. This causes PulseAudioGui to react very slow key presses. 
+Due to some configuration in current _Raspberry Pi OS Lite_ / Kodi, Python3-caching is not working properly with Kodi. This causes PulseAudioGui to react very slow on key presses. 
 
 In the following, there are two quick solutions to that problem.
 
