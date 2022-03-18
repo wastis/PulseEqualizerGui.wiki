@@ -1,5 +1,3 @@
-# Headless Kodi on Debian 11
-
 This is an example setup for Kodi with PulseEqualizer Gui running on a headless Debian 11. I personally like Debian as it is slim, fast and the whole set-up process is very easy. Disadvantage is, Kodi on Debian is not always on the latest release. If it is important to be always on the latest release of Kodi, it is better to choose Ubuntu as base system.    
 
 ## Installation
