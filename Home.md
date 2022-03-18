@@ -7,19 +7,19 @@ This includes:
 - Switch between equalizer profiles
 - Manage equalizer profiles (add, remove and change)
 
-- Digital Room Correction for each channel
+- [Digital Room Correction](https://github.com/wastis/PulseEqualizerGui/wiki/Digital-Room-and-Digital-Speaker-Correction) for each channel
 - Import, remove and select digital room correction profile
 
-- Configure latency-offset (for video/audio sync)
+- [Configure latency-offset](https://github.com/wastis/PulseEqualizerGui/wiki/Audio-latency-optimizations) (for video/audio sync)
 
 - Control system volume (needed if a compressor is used in the filter chain)
-- Hotkey support
+- [Hotkey](https://github.com/wastis/PulseEqualizerGui/wiki/Configure-Hotkeys) support
 
 ### Tested on
 
 > Linux Mint 20.1   
 
-> Debian 10/11 server  
+> [Debian 10/11 server](https://github.com/wastis/PulseEqualizerGui/wiki/Headless-Kodi-on-Debian-11)  
 
 > [Raspberry PI 2b and 3b](https://github.com/wastis/PulseEqualizerGui/wiki/Raspberry-PI) 
 
