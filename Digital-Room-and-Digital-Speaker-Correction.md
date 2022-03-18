@@ -1,5 +1,3 @@
-# Digital Room and Digital Speaker Correction
-
 The aim of digital room or speaker correction is to produce a flat amplitude cross the whole spectrum and, to a certain extend, compensate speaker deficiencies or room audio reflections. 
 
 **This can significantly improve the audio quality**.    
