@@ -1,4 +1,3 @@
-# Filter chains
 PulseEqualizer GUI supports pre-configured filter chains. A filter chain is a list of module-ladspa-sink’s and one optional module-equalizer-sink connected in a row to each other.
 
 To define a chain, the modules need to be loaded in the reverse order always referring to next filter or module in stream direction. To do this, a unique name must be given to the module via the  sink_name parameter and the following filter must be set by it’s name via the sink_master parameter. It is possible to also set a display name for the filter by e.g. sink_properties="device.description=EQ-1"
