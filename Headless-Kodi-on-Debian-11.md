@@ -14,7 +14,7 @@ In the Software selection:
 	- select	standard system utilities
 
 ### Basic Preparation
-When installation if Debian base system is finished and after reboot, some basic setup steps needs to be done. Login as root.
+After installation and reboot, some basic setup steps needs to be done. Login as root.
 
 	#
 	# console login as root
