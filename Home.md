@@ -23,7 +23,7 @@ This includes:
 
 > [Raspberry PI 2b and 3b](https://github.com/wastis/PulseEqualizerGui/wiki/Raspberry-PI) 
 
-> Ubuntu 18 server  
+> Ubuntu 18 headless  
 
 _2022 wastis_
 
