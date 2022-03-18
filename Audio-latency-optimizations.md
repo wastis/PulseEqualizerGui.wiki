@@ -1,5 +1,3 @@
-# Audio latency optimizations
-
 Other than in games, audio latency on media players is not a big problem, as long as audio and video are in sync. On pulseaudio, I have identified two types of latency, the filter latency introduced by pulseaudio equalizer and the buffer latency between the different pulse filter and sound modules, both with different symptoms.
 
 #### 1. Latency introduced by pulseaudio equalizer module
