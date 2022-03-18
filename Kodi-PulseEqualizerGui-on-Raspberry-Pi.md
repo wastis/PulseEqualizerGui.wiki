@@ -1,5 +1,3 @@
-## Kodi PulseEqualizerGui on Raspberry Pi
-
 Pulseaudio Equalizer works well with Raspberry Pi 2b / 3b. Tested in combination with h264 hw-video-decoding. 
 
 ## Test System
