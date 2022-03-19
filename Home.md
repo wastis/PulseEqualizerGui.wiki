@@ -19,9 +19,9 @@ This includes:
 
 > Linux Mint 20.1   
 
-> [Debian 10/11 headless](https://github.com/wastis/PulseEqualizerGui/wiki/Headless-Kodi-on-Debian-11)  
+> [Debian 10/11 headless](https://github.com/wastis/PulseEqualizerGui/wiki/Kodi-on-Debian-11-Headless)  
 
-> [Raspberry PI 2b and 3b](https://github.com/wastis/PulseEqualizerGui/wiki/Raspberry-PI) 
+> [Raspberry PI 2b and 3b](https://github.com/wastis/PulseEqualizerGui/wiki/Kodi-with-Equalizer-on-Raspberry-Pi) 
 
 > Ubuntu 18 headless  
 
