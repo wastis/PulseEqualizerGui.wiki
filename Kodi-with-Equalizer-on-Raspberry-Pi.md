@@ -19,14 +19,21 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
  
 ## Install / Configure System and Packages
  
+#### Get latest Raspberry Pi OS Lite
+ 
 	# Download "Raspberry Pi OS Lite" and write it to sd-card.
 	
 	# ensure latest software
 	sudo apt update
 	sudo apt upgrade -y
 	
+	sudo reboot
+
+#### Install and configure kodi, pulseaudio, pulseaudio-equalizer
+
+	
 	#install required packages
-	sudo apt install -y kodi pulseaudio pulseaudio-equalizer swh-plugins python3-pil
+	sudo apt install -y kodi pulseaudio pulseaudio-equalizer swh-plugins
 	
 	# add user pi to the required groups 
 	sudo usermod -a -G input,pulse pi
@@ -54,7 +61,7 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	
 	# increase pulseaudio buffer size (otherwise there will be interrupted audio and high cpu load)
 	echo -e 'default-fragments = 8\n' >> ~/.config/pulse/daemon.conf
-
+	
 	# optional - create static audio filter
 	echo -e 'load-module module-equalizer-sink sink_name=eq_1 sink_properties="device.description=EQ-1"\nload-module module-ladspa-sink sink_master=eq_1 sink_name=co_1 sink_properties="device.description=CO-1" plugin=sc4_1882 label=sc4 control=1,1.5,401,-20,20,5,15' >>  ~/.config/pulse/default.pa
 	
@@ -64,17 +71,22 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	#enable user linger for the user pi. This will load the user's systemd scripts at start up
 	loginctl enable-linger pi
 	
+	#
+	# Install PulseEqualizer Gui
+	#
+	
+	# create addon directory
+	mkdir -p ~/.kodi/addons/script.pulseequalizer.gui
+	
+	# download PulseAudioEqualizer and extract it to the addon directory
+	wget https://github.com/wastis/PulseEqualizerGui/archive/refs/tags/v2.1.1.tar.gz
+	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf v2.1.1.tar.gz 
 	
 	#reboot
+	sudo reboot
 
 
-## Install PulseEqualizerGui
-
-Download latest release zip-file from [here](https://github.com/wastis/PulseEqualizerGui/releases)
-
-In Kodi select -> Addons / Addon-Browser(the little box) / Install from zip file ->and select the downloaded file. 
-
-## Input Performance Optimization
+## Performance Optimization
 
 Due to some configuration in current _Raspberry Pi OS Lite_ / Kodi, Python3-caching is not working properly with Kodi. This causes PulseAudioGui to react very slow on key presses. 
 

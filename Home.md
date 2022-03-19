@@ -3,17 +3,18 @@
 PulseEqualizer GUI is an addon that provides a pulseaudio configuration front end for linux based Kodi systems. 
 
 This includes:
-- Configuration of the pulseaudio equalizer with sliders
-- Switch between equalizer profiles
+
+- Configuration of the pulseaudio equalizer and profile management
+
 - Manage equalizer profiles (add, remove and change)
 
-- [Digital Room Correction](https://github.com/wastis/PulseEqualizerGui/wiki/Digital-Room-and-Digital-Speaker-Correction) for each channel
-- Import, remove and select digital room correction profile
+- [Digital Room Correction](https://github.com/wastis/PulseEqualizerGui/wiki/Digital-Room-and-Digital-Speaker-Correction) and room correction management
 
-- [Configure latency-offset](https://github.com/wastis/PulseEqualizerGui/wiki/Audio-latency-optimizations) (for video/audio sync)
+- Adjust latency-offset
 
-- Control system volume (needed if a compressor is used in the filter chain)
-- [Hotkey](https://github.com/wastis/PulseEqualizerGui/wiki/Configure-Hotkeys) support
+- System volume control
+
+- [Hotkeys](https://github.com/wastis/PulseEqualizerGui/wiki/Configure-Hotkeys)
 
 ### Tested on
 

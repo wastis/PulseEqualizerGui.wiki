@@ -41,13 +41,10 @@ It is possible to copy the whole content in the box below and paste it to the ss
 	#
 	
 	#install required packages
-	sudo apt install -y vim samba kodi pulseaudio pulseaudio-equalizer swh-plugins python3-pil
+	sudo apt install -y kodi pulseaudio pulseaudio-equalizer swh-plugins
 	
 	# add your user to required groups
 	sudo usermod -a -G pulse $USER
-	
-	# optional - disable vim visuell mode
-	echo "set mouse-=a" >> ~/.vimrc
 	
 	# enable and start pulseaudio, ensure default configuration is created
 	systemctl --user daemon-reload 
@@ -85,7 +82,7 @@ It is possible to copy the whole content in the box below and paste it to the ss
 	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf v2.1.1.tar.gz 
 	
 	# finnaly start Kodi. It will ask to enable PulseEqualizer Gui. Just press Yes. 
-	systemctl --user restart kodi
+	sudo reboot
 
 ## Optimizations
 
@@ -94,26 +91,26 @@ In order to speed up the system, some optimizations are possible.
 	#
 	# Boot time
 	#
-
+	
 	#for faster bootup, set GRUB timeout to 0
 	sudo mv /etc/default/grub /etc/default/grub.bk
 	sudo bash -c "echo -e ""'GRUB_HIDDEN_TIMEOUT_QUIET=true\nGRUB_TIMEOUT=0\nGRUB_CMDLINE_LINUX_DEFAULT="quiet"\nGRUB_CMDLINE_LINUX="quite"\nGRUB_RECORDFAIL_TIMEOUT=0'"" > /etc/default/grub"
 	sudo update-grub
-
+	
 	#
 	# General addon performance
 	#
-
+	
 	# Improve Kodi's addon's performance, this will set read/write/execute-rights for everyone to python cache
 	sudo find /usr/lib/python3* -name "__pycache__" -exec chmod -R 777 {} \;
-
+	
 	# as an alternative, pre-compile python libraries with optimization level 1
 	# sudo python -m compileall -o 1 /usr/lib/python3*
 	
 	#
 	# Audio latency
 	#
-
+	
 	# decrease audio latency by lowering the pulseaudio buffer size - these are very small buffers, increase them if audio problems occure
 	echo -e '\ndefault-fragments = 2\ndefault-fragment-size-msec = 15\n' >> ~/.config/pulse/daemon.conf
 	systemctl --user restart pulseaudio.service

@@ -7,15 +7,15 @@ PulseEqualizer has some functionality that supports digital room correction for 
 The basic procedure is as follows.
 
 1. Play a sweep	- to measure the channel
-2. Import the recorded spectrum of the previous sweep and save it as room correction
-3. Select the room correction per audio device
+2. Import the recorded spectrum and save it as room correction
+3. Select the room correction for a audio device
 
 Detailed example with pictures can be found here:
 [HOWTO Digital Room Correction](https://forum.kodi.tv/showthread.php?tid=365874)
 
 #### Combination of digital correction and filter profiles
 
-The digital room correction is then fixed for the channel and not changed by the slider settings or the filter profiles. Those come on top to the room correction and stored separately.
+The digital room correction is fixed and not changed by the slider settings or the filter profiles. The final filter is a sum of the room correction and the slider setting.
 
 #### The Sweep
 
@@ -23,7 +23,7 @@ The sweep is a linear sweep and produces a flat amplitude for all frequencies be
 
 #### File Format
 
-The file format used by PulseEqualizer however is an open csv file format and of course open for manual changes. With this it is possible to configure the filter in any way.
+The file format used by PulseEqualizer is an open csv file format and open for manual changes. With this it is possible to configure the filter in any way.
 
 The room correction filter are stored internally as filter coefficients and range from 0 (off) to 1 (no change to volume) to 2(double volume) and so on.
 
