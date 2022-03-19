@@ -4,7 +4,7 @@ To define a chain, the modules need to be loaded in the reverse order always ref
 
 As an example within the ~/.config/pulse/default.pa:
 
-Connect the equalizer to the audio device 
+Connect the equalizer to the default audio device 
 
 	load-module module-equalizer-sink sink_name=eq_1 sink_properties="device.description=EQ-1"
 
