@@ -30,7 +30,7 @@ also possible:
 
 #### Example
 
-Example of a file keymap file: ~/.kodi/userdata/keymaps/equalizer.xml
+Examples of a file keymap file: ~/.kodi/userdata/keymaps/equalizer.xml
 
 	<keymap>
 		<global>
@@ -45,6 +45,24 @@ Example of a file keymap file: ~/.kodi/userdata/keymaps/equalizer.xml
 			<keyboard>
 				<f>xbmc.RunScript(script.pulseequalizer.gui,volup)</f>
 				<e>xbmc.RunScript(script.pulseequalizer.gui,voldown)</e>
+			</keyboard>
+		</FullscreenVideo>
+	</keymap>
+
+For my old TV, which assigns the color and program up and down buttons.
+
+	<keymap>
+		<global>
+			<keyboard>
+				<key id="251">RunScript(script.pulseequalizer.gui,5)</key>
+			</keyboard>
+		</global>
+		<FullscreenVideo>
+			<keyboard>
+				<key id="252">RunScript(script.pulseequalizer.gui,device)</key>
+				<key id="253">RunScript(script.pulseequalizer.gui,equalizer,10)</key>
+				<key id="210">RunScript(script.pulseequalizer.gui,volup,5)</key>
+				<key id="211">RunScript(script.pulseequalizer.gui,voldown,5)</key>
 			</keyboard>
 		</FullscreenVideo>
 	</keymap>
