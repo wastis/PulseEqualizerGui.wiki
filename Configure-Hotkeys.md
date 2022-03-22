@@ -9,9 +9,27 @@ Following commands are available and can be inserted in the keymaps.xml:
 - xbmc.RunScript(script.pulseequalizer.gui,correction):	Room Correction menu
 - xbmc.RunScript(script.pulseequalizer.gui,latency)	:	latency slider
 
+
 - xbmc.RunScript(script.pulseequalizer.gui,volup)		:	increase system volume
 - xbmc.RunScript(script.pulseequalizer.gui,voldown)	:	decrease system volume
  
+
+#### Slider Step Size
+
+As of v2.1.2 and in case of a slow key repeating remote control, it is possible to specify a increased step size for the sliders in the Volume Gui and Equalizer Gui.
+
+this is done by adding the step size (1-10) into the command. 
+
+- xbmc.RunScript(script.pulseequalizer.gui,equalizer,10)	: increases the step size to 10
+- xbmc.RunScript(script.pulseequalizer.gui,volup,5) 		: increases the step size to 5
+- xbmc.RunScript(script.pulseequalizer.gui,volup,5) 		: increases the step size to 5
+
+also possible:
+
+- xbmc.RunScript(script.pulseequalizer.gui,5)	: this will bring up the main menu and increases the step size to 5 if system volume or equalizer is chosen. 
+
+#### Example
+
 Example of a file keymap file: ~/.kodi/userdata/keymaps/equalizer.xml
 
 	<keymap>
