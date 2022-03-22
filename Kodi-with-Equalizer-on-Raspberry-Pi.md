@@ -79,8 +79,8 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	mkdir -p ~/.kodi/addons/script.pulseequalizer.gui
 	
 	# download PulseAudioEqualizer and extract it to the addon directory
-	wget https://github.com/wastis/PulseEqualizerGui/archive/refs/tags/v2.1.1.tar.gz
-	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf v2.1.1.tar.gz 
+	wget https://github.com/wastis/PulseEqualizerGui/archive/refs/tags/v2.1.2.tar.gz
+	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf v2.1.2.tar.gz 
 	
 	#reboot
 	sudo reboot
