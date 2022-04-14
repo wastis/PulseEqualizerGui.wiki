@@ -38,6 +38,6 @@ On **slow systems**, such as raspberry PI 2/3, the python standard libraries sho
 
 See Raspberry PI and Debian headless chapters for examples.
 
-_2022 wastis
+*2022 wastis*
 
 ![Kodi PulseEqualizerGui](https://github.com/wastis/PulseEqualizerGui/blob/main/resources/images/Equalizer.png)
