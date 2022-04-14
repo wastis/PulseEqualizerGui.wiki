@@ -30,4 +30,15 @@ _2022 wastis_
 
 ![Kodi PulseEqualizerGui](https://github.com/wastis/PulseEqualizerGui/blob/main/resources/images/Equalizer.png)
 
+### Installation
+
+Pulse Equalizer requires the module pulseaudio-equalizer to be installed on the system.
+
+	sudo apt install -y pulseaudio-equalizer
+
+On **headless systems**, Kodi needs to be launched in a user session with pulseaudio and dbus service already running. It further requires to be set to use pulseaudio instead of alsa by setting the environment variable KODI_AE_SINK=PULSE.
+
+On **slow systems**, such as raspberry PI 2/3, the python standard libraries should be pre-compiled with optimization level 1 set. This significantly improves the performance of all addons.
+
+See Raspberry PI and Debian headless chapters for examples.
 
