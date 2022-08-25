@@ -2,7 +2,7 @@ Pulseaudio Equalizer works well with Raspberry Pi 2b / 3b. Tested in combination
 
 ## Test System
 
-**Kodi 19.3**
+**Kodi 19.3 / 19.4**
 
 **Raspberry Pi OS Lite**, 
 _Release date: January 28th 2022_
@@ -79,8 +79,8 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	mkdir -p ~/.kodi/addons/script.pulseequalizer.gui
 	
 	# download PulseAudioEqualizer and extract it to the addon directory
-	wget https://github.com/wastis/PulseEqualizerGui/archive/refs/tags/v2.1.2.tar.gz
-	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf v2.1.2.tar.gz 
+	wget -O pulseequalizer.tar.gz https://github.com/wastis/PulseEqualizerGui/archive/refs/heads/main.tar.gz
+	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf pulseequalizer.tar.gz
 	
 	#reboot
 	sudo reboot

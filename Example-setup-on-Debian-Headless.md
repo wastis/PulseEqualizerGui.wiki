@@ -78,8 +78,8 @@ It is possible to copy the whole content in the box below and paste it to the ss
 	mkdir -p ~/.kodi/addons/script.pulseequalizer.gui
 	
 	# download PulseAudioEqualizer and extract it to the addon directory
-	wget https://github.com/wastis/PulseEqualizerGui/archive/refs/heads/main.tar.gz
-	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf main.tar.gz 
+	wget -O pulseequalizer.tar.gz https://github.com/wastis/PulseEqualizerGui/archive/refs/heads/main.tar.gz
+	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf pulseequalizer.tar.gz 
 	
 	# finnaly start Kodi. It will ask to enable PulseEqualizer Gui. Just press Yes. 
 	sudo reboot
