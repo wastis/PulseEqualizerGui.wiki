@@ -35,6 +35,9 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	#install required packages
 	sudo apt install -y kodi pulseaudio pulseaudio-equalizer swh-plugins
 	
+	#pi3 - optional, install pulseaudio bluetooth module
+	sudo apt install -y pulseaudio-module-bluetooth
+	
 	# add user pi to the required groups 
 	sudo usermod -a -G input,pulse pi
 	
@@ -81,6 +84,10 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	# download PulseAudioEqualizer and extract it to the addon directory
 	wget -O pulseequalizer.tar.gz https://github.com/wastis/PulseEqualizerGui/archive/refs/heads/main.tar.gz
 	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf pulseequalizer.tar.gz
+	
+	# pi3 optional, install bluetooth manager
+	wget -O bluetooth.tar.gz https://github.com/wastis/BluetoothManager/archive/refs/heads/main.tar.gz
+	tar --strip-components 1 -C ~/.kodi/addons/script.bluetooth.man -xf bluetooth.tar.gz
 	
 	#reboot
 	sudo reboot
