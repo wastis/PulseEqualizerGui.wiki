@@ -86,7 +86,8 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf pulseequalizer.tar.gz
 	
 	# pi3 optional, install bluetooth manager
-	wget -O bluetooth.tar.gz https://github.com/wastis/BluetoothManager/archive/refs/heads/main.tar.gz
+	mkdir -p ~/.kodi/addons/script.bluetooth.man
+	wget -O bluetooth.tar.gz https://github.com/wastis/BluetoothManager/archive/refs/heads/master.tar.gz
 	tar --strip-components 1 -C ~/.kodi/addons/script.bluetooth.man -xf bluetooth.tar.gz
 	
 	#reboot
