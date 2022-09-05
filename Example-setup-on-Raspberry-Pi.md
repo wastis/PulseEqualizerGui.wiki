@@ -81,18 +81,16 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	# create addon directory
 	mkdir -p ~/.kodi/addons/script.pulseequalizer.gui
 	
-	# download PulseAudioEqualizer and extract it to the addon directory
-	wget -O pulseequalizer.tar.gz https://github.com/wastis/PulseEqualizerGui/archive/refs/heads/main.tar.gz
-	tar --strip-components 1 -C ~/.kodi/addons/script.pulseequalizer.gui -xf pulseequalizer.tar.gz
-	
-	# pi3 optional, install bluetooth manager
-	mkdir -p ~/.kodi/addons/script.bluetooth.man
-	wget -O bluetooth.tar.gz https://github.com/wastis/BluetoothManager/archive/refs/heads/master.tar.gz
-	tar --strip-components 1 -C ~/.kodi/addons/script.bluetooth.man -xf bluetooth.tar.gz
+	# download linux addon repository and extract it to the addon directory
+	wget https://raw.github.com/wastis/LinuxAddonRepo/master/repository.linuxaddons-1.0.0.zip
+	unzip -d ~/.kodi/addons repository.linuxaddons-1.0.0.zip
 	
 	#reboot
 	sudo reboot
+	
+	#within kodi -> install from repository -> Linux Addon Repository -> Program add-ons -> Pulse Equalizer
 
+	#within kodi -> install from repository -> Linux Addon Repository -> Program add-ons -> Bluetooth manager
 
 ## Performance Optimization
 
