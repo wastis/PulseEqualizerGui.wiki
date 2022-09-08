@@ -75,11 +75,8 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	loginctl enable-linger pi
 	
 	#
-	# Install PulseEqualizer Gui
+	# Install PulseEqualizer Gui and Bluetooth Manager
 	#
-	
-	# create addon directory
-	mkdir -p ~/.kodi/addons/script.pulseequalizer.gui
 	
 	# download linux addon repository and extract it to the addon directory
 	wget https://raw.github.com/wastis/LinuxAddonRepo/master/repository.linuxaddons-1.0.0.zip
@@ -90,7 +87,7 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	
 	#within kodi -> install from repository -> Linux Addon Repository -> Program add-ons -> Pulse Equalizer
 
-	#within kodi -> install from repository -> Linux Addon Repository -> Program add-ons -> Bluetooth manager
+	#within kodi -> install from repository -> Linux Addon Repository -> Program add-ons -> Bluetooth Manager
 
 ## Performance Optimization
 
