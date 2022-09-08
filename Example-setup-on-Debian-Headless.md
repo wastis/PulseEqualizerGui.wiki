@@ -70,7 +70,7 @@ It is possible to copy the whole content in the box below and paste it to the ss
 	#enable user linger for the user. This will autoload the user's systemd scripts on system start up
 	loginctl enable-linger $USER
 	
-	# Install PulseEqualizer Gui and Bluetooth Manager
+	# Install PulseEqualizer Gui
 	#
 	
 	# download linux addon repository and extract it to the addon directory
@@ -81,8 +81,6 @@ It is possible to copy the whole content in the box below and paste it to the ss
 	sudo reboot
 
 	#within kodi -> install from repository -> Linux Addon Repository -> Program add-ons -> Pulse Equalizer
-
-	#within kodi -> install from repository -> Linux Addon Repository -> Program add-ons -> Bluetooth Manager
 
 	
 
