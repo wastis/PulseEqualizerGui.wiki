@@ -5,9 +5,9 @@ Pulseaudio Equalizer works well with Raspberry Pi 2b / 3b. Tested in combination
 **Kodi 19.3 / 19.4**
 
 **Raspberry Pi OS Lite**, 
-_Release date: January 28th 2022_
+_Release date: September 6th 2022_
 _System: 32-bit_
-_Kernel version: 5.10_
+_Kernel version: 5.15_
 _Debian version: 11 (bullseye)_
 
 ## Performance
@@ -21,8 +21,14 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
  
 #### Get latest Raspberry Pi OS Lite
  
-	# Download "Raspberry Pi OS Lite" and write it to sd-card.
-	
+- Download [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/) and write it to sd-card.
+
+- enable ssh by writing an empty file named _ssh_ to boot partition of the SD card
+
+- Boot it that it expands filesystem, follow the menu to create user
+
+#### Prepare System
+
 	# ensure latest software
 	sudo apt update
 	sudo apt upgrade -y
@@ -31,15 +37,15 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 
 #### Install and configure kodi, pulseaudio, pulseaudio-equalizer
 
-	
+
 	#install required packages
 	sudo apt install -y kodi pulseaudio pulseaudio-equalizer swh-plugins
 	
 	#pi3 - optional, install pulseaudio bluetooth module
 	sudo apt install -y pulseaudio-module-bluetooth
 	
-	# add user pi to the required groups 
-	sudo usermod -a -G input,pulse pi
+	# add user $USER to the required groups 
+	sudo usermod -a -G input,pulse $USER
 	
 	#prepare kodi startup in user session
 	mkdir -p ~/.config/systemd/user/
@@ -72,7 +78,7 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	systemctl --user restart pulseaudio.service
 	
 	#enable user linger for the user pi. This will load the user's systemd scripts at start up
-	loginctl enable-linger pi
+	loginctl enable-linger $USER
 	
 	#
 	# Install PulseEqualizer Gui and Bluetooth Manager
@@ -91,7 +97,7 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 
 ## Performance Optimization
 
-Due to some configuration in current _Raspberry Pi OS Lite_ / Kodi, Python3-caching is not working properly with Kodi. This causes PulseAudioGui to react very slow on key presses. 
+Due to some code in Kodi, Python3-caching is not working properly with Kodi. This causes PulseAudioGui and other addons to react very slow on key presses. For more info see [here](https://forum.kodi.tv/showthread.php?tid=369573).
 
 In the following, there are two quick solutions to that problem.
 
