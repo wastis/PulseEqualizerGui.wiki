@@ -75,14 +75,45 @@ It is possible to copy the whole content in the box below and paste it to the ss
 	
 	# download linux addon repository and extract it to the addon directory
 	wget https://raw.github.com/wastis/LinuxAddonRepo/master/repository.linuxaddons-1.0.1.zip
-	unzip -d ~/.kodi/addons repository.linuxaddons-1.0.1.zip
 	
 	#reboot
 	sudo reboot
-
-	#within kodi -> install from repository -> Linux Addon Repository -> Program add-ons -> Pulse Equalizer
-
 	
+	# Kodi should come up now, if not check driver Installation below. 
+
+	# within kodi 
+	# -> Settings -> System -> Add-ons -> Unknown Source = on
+	# -> Settings -> Add-ons -> Install from zip file
+	# select Home folder -> repository.linuxaddons-1.0.1.zip
+	# -> install from repository -> Linux Addon Repository -> Program add-ons -> Pulse Equalizer
+
+#### Driver installation	
+
+If Kodi is not coming up after reboot, some non-free Graphics driver or firmware might need to be installed.
+
+In this case, visit [Debian graphics card](https://wiki.debian.org/GraphicsCard)
+
+	#example of amd/ati
+	
+	#find graphic card name
+	lspci -nn | grep VGA
+	#-> 00:01.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Sumo [Radeon HD 6550D] [1002:9640]
+	
+	# add non-free sources to /etc/apt/sources.list
+	sudo sed -i 's/main/main contrib non-free/g' /etc/apt/sources.list
+	sudo apt update
+	
+	# install driver
+	sudo apt install xserver-xorg-video-amdgpu
+	
+	# for very old chips:
+	# sudo apt install xserver-xorg-video-ati
+	
+	# install firmware
+	sudo apt install firmware-amd-graphics
+	
+	sudo reboot
+
 
 ## Optimizations
 
@@ -101,11 +132,14 @@ In order to speed up the system, some optimizations are possible.
 	# General addon performance
 	#
 	
-	# Improve Kodi's addon's performance, this will set read/write/execute-rights for everyone to python cache
-	sudo find /usr/lib/python3* -name "__pycache__" -exec chmod -R 777 {} \;
+	# Improve Kodi's addon's menu performance
+	# pre-compile python libraries with optimization level 1
+	sudo python3 -m compileall -o 1 /usr/lib/python3*
 	
-	# as an alternative, pre-compile python libraries with optimization level 1
-	# sudo python -m compileall -o 1 /usr/lib/python3*
+	# as an alternative, this will set read/write/execute-rights for everyone to python cache
+	# sudo find /usr/lib/python3* -name "__pycache__" -exec chmod -R 777 {} \;
+	
+	
 	
 	#
 	# Audio latency
