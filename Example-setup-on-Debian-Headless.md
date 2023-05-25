@@ -70,6 +70,11 @@ It is possible to copy the whole content in the box below and paste it to the ss
 	#enable user linger for the user. This will autoload the user's systemd scripts on system start up
 	loginctl enable-linger $USER
 	
+	# power options
+	# enable power-off and reboot in Kodi Power Options
+	# this will change /usr/share/polkit-1/actions/org.freedesktop.login1.policy
+	echo -e "def r(c,v):\n\tp1=c.find(v)\n\tp2=c.find('</ac',p1)\n\treturn c[:p1] + c[p1:p2].replace('auth_admin_keep','yes')+c[p2:]\nwith open('/usr/share/polkit-1/actions/org.freedesktop.login1.policy', 'r') as f: c=f.read()\nwith open('/usr/share/polkit-1/actions/org.freedesktop.login1.policy', 'w') as f: f.write(r(r(c,'login1.power-off\"'),'login1.reboot\"'))" | sudo python3
+	
 	# Install PulseEqualizer Gui
 	#
 	
