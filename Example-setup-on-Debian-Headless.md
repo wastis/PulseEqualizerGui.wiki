@@ -119,6 +119,13 @@ In this case, visit [Debian graphics card](https://wiki.debian.org/GraphicsCard)
 	
 	sudo reboot
 
+#### USB auto mount
+
+	#create udev script
+	echo -e 'KERNEL!="sd[a-z][0-9]", GOTO="auto_mount_end"\nIMPORT{program}="/sbin/blkid -o udev -p %N"\nENV{ID_FS_LABEL}!="", ENV{dir_name}="%E{ID_FS_LABEL}"\nENV{ID_FS_LABEL}=="", ENV{dir_name}="usb-%k"\nACTION=="add", ENV{mount_options}="relatime,rw,user"\nACTION=="add", ENV{ID_FS_TYPE}=="exfat|vfat|ntfs", ENV{mount_options}="relatime,user,umask=000,utf8"\nACTION=="add", SUBSYSTEMS=="usb", SUBSYSTEM=="block", RUN+="/bin/mkdir -p /media/%E{dir_name}", RUN+="/usr/bin/systemd-mount --no-block -o $env{mount_options} /dev/%k /media/%E{dir_name}"\nACTION=="remove", SUBSYSTEMS=="usb", SUBSYSTEM=="block", ENV{dir_name}!="", RUN+="/usr/bin/systemd-umount -l /media/%E{dir_name}", RUN+="/bin/rmdir /media/%E{dir_name}"\nLABEL="auto_mount_end"' | sudo tee /etc/udev/rules.d/usb_auto_mount.rules 2&>1
+	
+	# reload rules
+	sudo udevadm control --reload-rules
 
 ## Optimizations
 
