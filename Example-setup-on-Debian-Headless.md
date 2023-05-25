@@ -139,8 +139,6 @@ In order to speed up the system, some optimizations are possible.
 	# as an alternative, this will set read/write/execute-rights for everyone to python cache
 	# sudo find /usr/lib/python3* -name "__pycache__" -exec chmod -R 777 {} \;
 	
-	
-	
 	#
 	# Audio latency
 	#
