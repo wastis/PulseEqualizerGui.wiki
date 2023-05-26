@@ -85,8 +85,8 @@ Pulseaudio + pulseequalizer CPU consumption @ a buffer-size of 8-fragments, 15ms
 	#
 	
 	# download linux addon repository and extract it to the addon directory
-	wget https://raw.github.com/wastis/LinuxAddonRepo/master/repository.linuxaddons-1.0.0.zip
-	unzip -d ~/.kodi/addons repository.linuxaddons-1.0.0.zip
+	wget https://raw.github.com/wastis/LinuxAddonRepo/master/repository.linuxaddons-1.0.1.zip
+	unzip -d ~/.kodi/addons repository.linuxaddons-1.0.1.zip
 	
 	#reboot
 	sudo reboot
