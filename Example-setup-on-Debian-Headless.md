@@ -57,7 +57,7 @@ It is possible to copy the whole content in the box below and paste it to the ss
 	cp /etc/pulse/daemon.conf /etc/pulse/default.pa ~/.config/pulse/
 	
 	# optional - create static audio filter
-	echo -e 'load-module module-equalizer-sink sink_name=eq_1 sink_properties="device.description=EQ-1"\nload-module module-ladspa-sink sink_master=eq_1 sink_name=co_1 sink_properties="device.description=CO-1" plugin=sc4m_1916 label=sc4n control=1,1.5,401,-20,20,5,15' >>  ~/.config/pulse/default.pa
+	echo -e 'load-module module-equalizer-sink sink_name=eq_1 sink_properties="device.description=EQ-1"\nload-module module-ladspa-sink sink_master=eq_1 sink_name=co_1 sink_properties="device.description=CO-1" plugin=sc4m_1916 label=sc4m control=1,1.5,401,-20,20,5,15' >>  ~/.config/pulse/default.pa
 	systemctl --user restart pulseaudio.service
 	
 	#prepare kodi auto startup in user session
